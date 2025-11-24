@@ -1,0 +1,410 @@
+/* =========================
+   STYLE CONSOLIDADO - VOLIA
+   ========================= */
+
+:root{
+  --lilac: #a78bfa;
+  --lilac-dark: #8b5cf6;
+  --green: #43d478;
+  --bg: #f9f7fb;
+  --muted: #f3f4f6;
+}
+
+/* ===== GLOBAL ===== */
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: #2a2233;
+  padding-bottom: 100px; /* espaço pro rodapé fixo */
+  padding-top: 68px; /* Adicione esta linha para dar espaço ao header fixo */
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed; /* necessário para posicionar a barra de busca dentro */
+  top: 0;          /* Alinha o header no topo da tela */
+  left: 0;         /* Alinha o header na esquerda da tela */
+  right: 0;        /* Alinha o header na direita da tela */
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--lilac);
+  padding: 4px 20px;
+  z-index: 1000;
+}
+
+/* logo central (absoluta para ficar sempre no centro) */
+.logo-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none; /* evita que captura de clique atrapalhe botões */
+}
+.logo-center img {
+  max-height: 50px;
+  display: block;
+  pointer-events: auto;
+}
+
+/* botões laterais */
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn img { width: 38px; height: 38px; display:block; }
+
+/* Botões responsivos */
+@media (max-width: 768px) {
+  .logo-center img { max-height: 36px; }
+  .icon-btn img { width: 20px; height: 20px; }
+}
+
+/* ===== BARRA DE BUSCA (aparece dentro do header) ===== */
+.barra-busca {
+  position: absolute;
+  top: 50%;
+  right: 70px;              /* ajusta para ficar ao lado do ícone de busca */
+  transform: translateY(-50%);
+  width: 320px;
+  max-width: calc(100% - 120px);
+  
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  z-index: 1200;
+  display: none; /* controlado via JS com a classe .show */
+}
+.barra-busca.show { display: block; }
+.barra-busca input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  font-size: 14px;
+  outline: none;
+}
+
+/* no mobile a busca fica abaixo do header com full width */
+@media (max-width: 768px) {
+  .barra-busca {
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: calc(100% - 32px);
+    max-width: none;
+  }
+}
+
+/* ===== CLIENTE (form inicial ou no modal) ===== */
+.cliente {
+  background: #fff;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.06);
+}
+.cliente h2 { margin:0 0 12px 0; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.form-grid input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* ===== CATEGORIAS / TÍTULO ===== */
+.cat-title {
+  margin: 20px;
+  color: var(--lilac);
+  border-bottom: 2px solid var(--lilac);
+  padding-bottom: 5px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* ===== GRID DE PRODUTOS =====
+   OBS: seu JS cria elementos com class="grid" - usar essa classe */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+  margin: 20px;
+}
+
+/* ===== CARD DO PRODUTO ===== */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.06);
+  overflow: hidden;
+  text-align: center;
+  padding: 12px;
+  transition: transform .18s, box-shadow .18s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #fff;
+}
+.card h3 { font-size: 14px; font-weight:600; margin:6px 0; color:#222; min-height:34px; }
+.card p { font-size:13px; margin:4px 0; color:#555; }
+.card .preco { font-weight:700; font-size:15px; }
+.card .soma { color: #109c3b; font-weight:700; margin-top:6px; }
+
+/* botões no card */
+.card .actions { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px; }
+.card button {
+  background: var(--lilac);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.card button:disabled { background:#ddd; cursor:not-allowed; }
+.card button:hover:not(:disabled) { background: var(--lilac-dark); }
+
+/* ===== RODAPÉ FIXO DO PEDIDO ===== */
+.pedido-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0; right: 0;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 -2px 8px rgba(0,0,0,.08);
+  z-index: 1000;
+}
+.pedido-info { display:flex; align-items:center; gap:12px; }
+.pedido-info span { font-weight:400; }
+.btn-ver {
+  background: #fff;
+  color: var(--green);
+  border-radius: 8px;
+  border: none;
+  padding: 10px 18px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+@media (max-width: 480px) {
+  .pedido-footer {
+    flex-direction: column;
+    align-items: center; /* Centraliza horizontalmente o conteúdo do rodapé */
+    gap: 8px; /* Adiciona um espaço entre os elementos empilhados */
+    padding: 6px 16px;
+  }
+
+  .btn-ver {
+    width: 100%; /* Faz o botão ocupar toda a largura disponível */
+    margin-top: 4px; /* Adiciona um espaço acima do botão */
+  }
+}
+
+/* ===== MODAL (única definição) ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: none; /* controlado via .show */
+  justify-content: center;
+  align-items: center;
+  z-index: 1400;
+}
+.modal.show { display: flex; }
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.modal-content h2 { margin-top: 0; }
+
+/* área rolável interna do resumo */
+#pedidoResumo {
+  flex: 1;
+  overflow-y: auto;
+  margin: 12px 0;
+  padding-right: 6px;
+  font-size: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px; /* Reduzi o espaço entre os botões para 8px */
+  margin-top: 10px;
+  align-items: center;
+}
+
+.modal .btn { 
+  flex: 1; 
+  padding: 10px; 
+  border-radius: 8px; 
+  border: none; 
+  font-weight: 700; 
+  cursor: pointer; 
+  
+  /* Adicione as seguintes linhas */
+  font-size: 13px; /* Tamanho da fonte menor para caber melhor */
+  white-space: nowrap; /* Impede a quebra de linha do texto */
+}
+
+.lilac { background: var(--lilac); color: #fff; }
+.green { background: var(--green); color: #fff; }
+.pink { background: #f472b6; color: #fff; }
+/* botão fechar X */
+.close-x {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+}
+.close-x:hover { color: var(--lilac); }
+
+/* estilo do bloco de inputs dentro do modal */
+.modal-content .form-grid {
+  background: #f6f7fa;
+  padding: 12px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #eee;
+}
+.modal-content .form-grid input:focus {
+  outline: 2px solid var(--lilac); /* Your desired outline color */
+  border-color: var(--lilac); /* Matches the border color */
+}
+
+/* ===== SIDEBAR (única definição consolidada) ===== */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 230px;
+  height: 100%;
+  background: #fff;
+  box-shadow: 2px 0 18px rgba(0,0,0,.16);
+  padding: 18px;
+  z-index: 1500;
+  transform: translateX(-110%);
+  transition: transform .28s ease;
+  overflow-y: auto;
+}
+.sidebar.show { transform: translateX(0); }
+.sidebar h3 { margin-top: 6px; color: #a78bfa; }
+.sidebar ul { list-style:none; padding:0; margin:12px 0; }
+.sidebar li { margin:8px 0; }
+.sidebar a { color:#333; text-decoration:none; padding:8px 6px; display:block; border-radius:6px; }
+.sidebar a:hover { background: #f3f4f6; }
+
+/* Remova a posição absoluta do .close-x */
+.close-x {
+  /* position: absolute; */ /* Remova ou comente esta linha */
+  /* Outras propriedades existentes */
+}
+
+/* Adicione um novo estilo para o botão fechar da sidebar */
+.sidebar .close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+}
+
+/* overlay para quando o sidebar abre */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 1400;
+  display: none;
+}
+.overlay.show { display: block; }
+
+/* ===== UTILITÁRIOS ===== */
+/* Apenas uma definição de .hidden (consistente) */
+.hidden { display: none !important; }
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .header { padding: 8px 12px; }
+  .logo-center img { max-height: 36px; }
+  .barra-busca { width: calc(100% - 32px); left: 50%; transform: translateX(-50%); top: calc(100% + 8px); }
+  .overlay { /* overlay continua */ }
+}
+@media (max-width: 480px) {
+  .logo-center img { max-height: 40px; }
+}
+
+/* Estilo para navegadores WebKit (Chrome, Safari, etc.) */
+.sidebar::-webkit-scrollbar {
+  width: 8px; /* Largura da barra de rolagem */
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--lilac); /* Cor da "alça" da barra de rolagem */
+  border-radius: 4px; /* Arredonda as bordas da alça */
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background-color: transparent; /* Fundo da barra de rolagem */
+}
+
+.cat-subtitle {
+  margin: -10px 20px 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5d5d61;
+  line-height: 1.3;
+}
+.cat-subtitle strong {
+  color: #a09ed8;
+  font-weight: 700;
+}

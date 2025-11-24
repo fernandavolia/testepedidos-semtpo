@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Vòlia Pedidos</title>
+  
+  <style>
+    :root {
+      --lilac: #a78bfa;
+      --lilac-dark: #8b5cf6;
+      --green: #22c55e;
+      --bg: #f9f7fb;
+      --muted: #f3f4f6;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #2a2233;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--muted);
+    }
+    
+    .login-container {
+      display: flex;
+      width: 80%;
+      max-width: 1000px;
+      height: 80vh;
+      max-height: 600px;
+      
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .login-imagem {
+      flex: 1;
+      background-image: url('fundo-login.webp');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .login-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .login-form-content {
+      width: 100%;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .login-form .login-logo {
+      width: 200px;
+      height: auto;
+      margin-top: 30px;
+      margin-bottom: 60px; /* MUDANÇA AQUI: Aumenta o espaço para os inputs */
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--lilac);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      box-sizing: border-box;
+    }
+    
+    .login-form input:focus {
+      border-color: var(--lilac-dark);
+    }
+
+    .login-form .input-container {
+      position: relative;
+      width: 100%; 
+    }
+
+    .login-form .input-container::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--lilac);
+      font-size: 1.2rem;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 12px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .login-form .error-message {
+      color: rgb(212, 75, 75);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .login-form .vendedora-text {
+      font-size: 12px;
+      margin-top: 10px; /* MUDANÇA AQUI: Aumenta o espaço para o texto */
+      color: #555;
+    }
+
+    .login-form .logo-bottom {
+      position: absolute;
+      bottom: 20px;
+      width: 40px; /* MUDANÇA AQUI: Diminui a logo de baixo */
+      height: auto;
+      opacity: 0.3; /* MUDANÇA AQUI: Torna a logo mais sutil */
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        background-color: #ebe8e8;
+      }
+      .login-container {
+        flex-direction: column;
+        width: 90%;
+        max-width: 400px;
+        height: auto;
+        max-height: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin: 40px auto;
+      }
+      .login-imagem {
+        display: none;
+      }
+      
+      .login-form {
+        flex: auto;
+        justify-content: flex-start;
+        padding: 40px 20px 80px;
+      }
+      
+      .login-form .logo-bottom {
+        position: static;
+        margin-top: 40px;
+        width: 40px; /* Diminui a logo de baixo em mobile também */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-imagem"></div>
+    <div class="login-form">
+      <div class="login-form-content">
+        <img src="pedidos-logo.png" alt="Logo Pedidos" class="login-logo">
+        <div class="input-container">
+          <input type="password" id="passwordInput" placeholder="Digite a senha informada">
+        </div>
+        <button onclick="verificarSenha()">Entrar</button>
+        <p id="mensagemErro" class="error-message"></p>
+        <p class="vendedora-text">Solicite a senha para sua vendedora</p>
+      </div>
+      <img src="logo-cinza.png" alt="Vòlia" class="logo-bottom">
+    </div>
+  </div>
+  
+  <script>
+    function verificarSenha() {
+      const senhaCorreta = "black";
+      const senhaDigitada = document.getElementById("passwordInput").value;
+      const mensagemErro = document.getElementById("mensagemErro");
+      
+      if (senhaDigitada === senhaCorreta) {
+        window.location.href = "pedidos.html";
+      } else {
+        mensagemErro.textContent = "Senha incorreta. Tente novamente.";
+      }
+    }
+
+    document.getElementById("passwordInput").addEventListener("keyup", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        verificarSenha();
+      }
+    });
+  </script>
+</body>
+</html>

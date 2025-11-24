@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vòlia Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!-- HEADER -->
+<header class="header">
+  <button id="btnMenu" class="icon-btn" aria-label="Abrir menu">
+    <img src="icone-categoria.png" alt="Menu">
+  </button>
+
+  <div class="logo-center">
+    <img src="logo_volia.png" alt="Vòlia">
+  </div>
+
+  <button id="btnBusca" class="icon-btn" aria-label="Abrir busca">
+    <img src="icone-busca.png" alt="Buscar">
+  </button>
+
+  <!-- Barra de busca (aparece abaixo do header / over no mobile) -->
+<div id="barraBusca" class="barra-busca hidden" aria-hidden="true">
+  <input id="searchInput" type="text" placeholder="Buscar produtos...">
+</div>
+</header>
+
+
+<!-- Sidebar -->
+<aside id="sidebar" class="sidebar">
+  <button class="close-x" id="closeSidebar">&times;</button>
+  <h3>Categorias</h3>
+  <ul>
+    <li><a href="#" data-categoria="">Todas as Categorias</a></li>
+    <li><a href="#" data-categoria="Preparadores">Preparadores</a></li>
+    <li><a href="#" data-categoria="Gel Base | SEM TPO">Gel Base </a></li>
+    <li><a href="#" data-categoria="Gel SEM TPO/HEMA">Gel sem TPO/HEMA</a></li>
+    <li><a href="#" data-categoria="Gel Classic | Black Vòlia">Gel Classic</a></li>
+    <li><a href="#" data-categoria="Gel Control | Black Vòlia">Gel Control</a></li>
+    <li><a href="#" data-categoria="Gel Hybrid | Black Vòlia">Gel Hybrid</a></li>
+    <li><a href="#" data-categoria="Gel Glitter | Hard | Black Vòlia">Gel Glitter | Hard</a></li>
+    <li><a href="#" data-categoria="Acrílico">Acrílico</a></li>
+    <li><a href="#" data-categoria="Top Coat | SEM TPO">Top Coat</a></li>
+    <li><a href="#" data-categoria="Top Coat Sachê | SEM TPO">Top Coat Sachê</a></li>
+    <li><a href="#" data-categoria="Finalizadores">Finalizadores</a></li>
+    <li><a href="#" data-categoria="Pote Eco">Pote Eco</a></li>
+    <li><a href="#" data-categoria="Frascos">Frascos</a></li>
+    <li><a href="#" data-categoria="Lixas">Lixas</a></li>
+  </ul>
+
+</aside>
+
+
+<!-- Overlay (quando sidebar abre) -->
+<div id="overlay" class="overlay hidden"></div>
+
+<!-- Barra de Busca (aparece ao clicar na lupa) -->
+<div id="barraBusca" class="barra-busca hidden">
+  <input type="text" id="searchInput" placeholder="Buscar produtos...">
+</div>
+
+  <!-- Produtos -->
+  <section id="produtosContainer"></section>
+
+  <!-- Rodapé do Pedido -->
+  <footer class="pedido-footer">
+    <div class="pedido-info">
+      <span>Total do Pedido:</span>
+      <strong id="pedidoTotal">R$ 0,00</strong>
+      <span id="pedidoQtd">0 produtos</span>
+    </div>
+    <button class="btn-ver" onclick="abrirResumoPedido()">Ver Pedido</button>
+  </footer>
+
+  <!-- Modal Resumo -->
+<div id="pedidoModal" class="modal">
+  <div class="modal-content">
+    <button class="close-x" onclick="fecharResumoPedido()">×</button>
+    <h2>Resumo do Pedido</h2>
+
+    <div class="form-grid">
+      <input type="text" id="nomeCliente" placeholder="Digite o seu Nome...">
+      <input type="text" id="cnpjCliente" placeholder="Digite o seu CNPJ ou Nome da sua Loja...">
+    </div>
+
+    <div id="pedidoResumo"></div>
+    <h3>Total: <span id="pedidoResumoTotal">R$ 0,00</span></h3>
+
+    <div class="modal-actions">
+      <button class="btn lilac" onclick="copiarPedido()">Copiar Pedido</button>
+      <button class="btn green" onclick="enviarWhatsApp()">WhatsApp</button>
+      <button class="btn pink" onclick="salvarPDF()">Salvar PDF</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</body>
+</html>
+
